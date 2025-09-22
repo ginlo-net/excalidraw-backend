@@ -26,7 +26,9 @@ dotenv.config(
 );
 
 const app = express();
-const port = process.env.PORT || (process.env.NODE_ENV === 'development' ? 3002 : 80); // default port to listen
+const portstring = process.env.PORT  || (process.env.NODE_ENV === 'development' ? '3002' : '80'); // default port to listen
+const port = parseInt(portstring, 10);
+const hostname = process.env.HOSTNAME || 'localhost';
 
 app.use(express.static('public'));
 
@@ -36,7 +38,7 @@ app.get('/', (req, res) => {
 
 const server = http.createServer(app);
 
-server.listen(port, () => {
+server.listen(port, hostname, () => {
     serverDebug(`listening on port: ${port}`);
 });
 
